@@ -1,0 +1,17 @@
+# Ignorer le fichier .env contenant des variables sensibles
+.env
+
+# Ignorer les fichiers Docker qui peuvent contenir des tokens
+docker-compose.override.yml
+.docker/*.json
+
+# Ignorer les fichiers de logs
+*.log
+
+# Ignorer les dossiers node_modules ou d'autres dépendances
+node_modules/
+vendor/
+
+# Ignorer les fichiers d'IDE (par exemple VSCode, JetBrains, etc.)
+.vscode/
+.idea/
