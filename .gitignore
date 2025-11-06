@@ -15,3 +15,5 @@ vendor/
 # Ignorer les fichiers d'IDE (par exemple VSCode, JetBrains, etc.)
 .vscode/
 .idea/
+
+*.sh
