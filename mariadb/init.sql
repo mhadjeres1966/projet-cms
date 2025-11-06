@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS prestashop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY 'wp_pass';
+GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
+
+CREATE USER IF NOT EXISTS 'ps_user'@'%' IDENTIFIED BY 'ps_pass';
+GRANT ALL PRIVILEGES ON prestashop.* TO 'ps_user'@'%';
+
+FLUSH PRIVILEGES;

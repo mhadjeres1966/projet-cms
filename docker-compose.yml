@@ -1,0 +1,49 @@
+services:
+  mariadb:
+    build: ./mariadb
+    container_name: mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      #- db_data:/var/lib/mysql
+      - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - cms-net
+
+  wordpress:
+    build: ./wordpress
+    container_name: wordpress
+    depends_on:
+      - mariadb
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8081:80"
+    networks:
+      - cms-net
+
+  prestashop:
+    build: ./prestashop
+    container_name: prestashop
+    depends_on:
+      - mariadb
+    environment:
+      DB_SERVER: mariadb
+      DB_NAME: ${PS_DB_NAME}
+      DB_USER: ${PS_DB_USER}
+      DB_PASSWD: ${PS_DB_PASSWORD}
+    ports:
+      - "8082:80"
+    networks:
+      - cms-net
+
+volumes:
+  db_data:
+
+networks:
+  cms-net:
+
