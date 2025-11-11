@@ -1,0 +1,27 @@
+name: Build and Push Docker Images
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build & Push WordPress
+        uses: docker/build-push-action@v5
+        with:
+          context: ./wordpress
+          push: true
+          tags: mourad1966/my-wordpress:latest
+          load: false
+
+      - name: Build & Push Nginx
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nginx
+          push: true
+          tags: mourad1966/my-nginx:latest
+
