@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-mariadb-initdb
+data:
+  init.sql: |-
+    -- ------------------------------------------------------------
+    -- Création des bases de données pour WordPress et PrestaShop
+    -- ------------------------------------------------------------
+
+    CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+    -- ------------------------------------------------------------
+    -- Création de l’utilisateur dédié à WordPress
+    -- ------------------------------------------------------------
+
+    CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY 'wp_pass';
+    GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
+
+    -- ------------------------------------------------------------
+    -- Création de l’utilisateur dédié à PrestaShop
+    -- ------------------------------------------------------------
+
+    CREATE USER IF NOT EXISTS 'ps_user'@'%' IDENTIFIED BY 'ps_pass';
+
+    -- ------------------------------------------------------------
+    -- Application des modifications
+    -- ------------------------------------------------------------
+
+    FLUSH PRIVILEGES;
+

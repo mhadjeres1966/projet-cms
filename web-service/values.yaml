@@ -1,0 +1,25 @@
+global:
+  dockerUser: mourad1966
+
+mariadb:
+  mariadbRootPassword: "root_pass"
+  mariadbDatabase: "wordpress"
+  mariadbUser: "wp_user"
+  mariadbPassword: "wp_pass"
+
+wordpress:
+  wordpress:
+    url: "http://example.com"
+    dbHost: "mariadb-mariadb.web-service.svc.cluster.local"
+    dbName: "wordpress"
+    dbUser: "wp_user"
+    dbPassword: "wp_pass"
+  image:
+    repository: "mourad1966/my-wordpress"
+    tag: "latest"
+
+nginx:
+  service:
+    type: NodePort
+    port: 80
+

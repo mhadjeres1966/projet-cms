@@ -1,0 +1,12 @@
+dependencies:
+- name: mariadb
+  repository: file://../mariadb
+  version: 0.1.0
+- name: wordpress
+  repository: file://../wordpress
+  version: 0.1.0
+- name: nginx
+  repository: file://../nginx
+  version: 0.1.0
+digest: sha256:cef1c639b479e4bf0fdef365c2491a6a1e7c84cf75eb6490a1c35498f7409c37
+generated: "2025-11-11T00:00:35.703328773Z"

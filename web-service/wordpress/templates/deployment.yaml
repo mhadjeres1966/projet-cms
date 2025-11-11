@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-wordpress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-wordpress
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-wordpress
+    spec:
+      containers:
+        - name: wordpress
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          
+          # Injection des variables d'environnement depuis ConfigMap + Secret
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-wordpress-config
+            - secretRef:
+                name: {{ .Release.Name }}-wordpress-secret
+
+          ports:
+            - containerPort: 80
+          
+          volumeMounts:
+            - name: wordpress-data
+              mountPath: /var/www/html
+
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+      
+      volumes:
+        - name: wordpress-data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-wordpress-pvc
+

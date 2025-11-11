@@ -1,0 +1,20 @@
+image:
+  repository: mariadb
+  tag: "10.11"
+  pullPolicy: IfNotPresent
+
+rootPassword: "change-me-root"
+database: "wordpress"
+user: "wp_user"
+password: "wp_pass"
+
+persistence:
+  enabled: true
+  storageClassName: ""
+  accessModes:
+    - ReadWriteOnce
+  size: 5Gi
+
+service:
+  port: 3306
+

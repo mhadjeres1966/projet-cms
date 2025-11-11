@@ -1,0 +1,7 @@
+apiVersion: v2
+name: wordpress
+description: WordPress front application
+type: application
+version: 0.1.0
+appVersion: "6.5"
+
