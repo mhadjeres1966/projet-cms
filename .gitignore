@@ -17,3 +17,16 @@ vendor/
 .idea/
 
 *.sh
+
+# Ignorer fichiers inutiles
+*.tar.gz
+*.zip
+*.tgz
+*.log
+*.tmp
+*.bak
+
+# Ignorer le dossier wordpress complet
+wordpress/*
+
+.env
